@@ -3,7 +3,7 @@
 - TASK_ID: VKAA-03-MODEL-LIFECYCLE-01
 - PROJECT: VK_ADAPTIVE_ADMINISTRATOR
 - PRIORITY: HIGH
-- STATUS: READY
+- STATUS: COMPLETE_REPOSITORY_SOURCE
 - OBJECTIVE: Persist owner-review labels, version reproducible dataset evidence, manually train one of seven small native neural candidates, register unpromoted weights and permit read-only diagnostic inference separate from command execution.
 - SOURCE_PLAN_OR_REQUEST: Vlad 2026-12-06 VK ADAPTIVE ADMINISTRATOR campaign.
 - CURRENT_STATE: Source checkpoint 5073b2ee4eaa30a59672f80cc3dcaa7d9fa2f040, 23/23 isolated tests PASS. Model specs exist but no in-app dataset review/training/inference workflow.
@@ -25,3 +25,10 @@
 - PRE_CHANGE_CHECKPOINT: 5073b2ee4eaa30a59672f80cc3dcaa7d9fa2f040.
 - ROLLBACK_METHOD: revert source commit; do not automatically downgrade SQLite v2 after user data saved; restore from pre-migration SQLite snapshot if needed.
 - EVIDENCE_PATHS: evidence/VKAA-03-MODEL-LIFECYCLE-01/SCOUT.md; evidence/VKAA-03-MODEL-LIFECYCLE-01/WORKER.md; review/VKAA-03-MODEL-LIFECYCLE-01.md; checkpoints/VKAA-03-MODEL-LIFECYCLE-01.md.
+
+- SOURCE_COMMIT: 92cd80912eff6db5784ceabd106509cb9db5a732.
+- ISOLATED_TESTS: 27/27 PASS; ZIP manifest/checksums 29/29 PASS.
+- REVIEW: review/VKAA-03-MODEL-LIFECYCLE-01.md (source scope PASS, no third-party audit).
+- CHECKPOINT: checkpoints/VKAA-03-MODEL-LIFECYCLE-01.md.
+- REAL_WINDOWS_RUNTIME: NOT VERIFIED.
+- OWNER_SPECIFIC_TRAINED_MODELS: NOT VERIFIED (no production weights).
