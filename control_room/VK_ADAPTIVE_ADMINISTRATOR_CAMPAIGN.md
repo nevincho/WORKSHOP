@@ -26,3 +26,10 @@ Release needs tested repository source, review, checkpoint and ZIP checksum; no 
 - VKAA-02-DISCOVERY-01 source PASS at 5073b2ee4eaa30a59672f80cc3dcaa7d9fa2f040.
 - 23 isolated tests PASS; Windows registry, GPU physical, GUI interactions NOT VERIFIED.
 - Active next: VKAA-03-MODEL-LIFECYCLE-01, controlled candidates/dataset versioning, no automatic model authority.
+
+## 2026-12-06 native candidate lifecycle checkpoint and source preview
+- VKAA-03-MODEL-LIFECYCLE-01 source checkpoint 92cd80912eff6db5784ceabd106509cb9db5a732, reviewer-role SOURCE PASS (not independent third party).
+- Isolated tests 27/27 PASS, compileall PASS. SQLite v2 versioned datasets and candidate SHA checks, no auto model promotion.
+- 29-file source ZIP, 49542 bytes, SHA256 0b7d1350f9ce991980ce69d91439dee7226ede986804a37a271a360de2956d40.
+- CAMPAIGN RESULT: PARTIAL_SOURCE_PREVIEW_READY; remaining feature phases and Windows runtime are not accepted.
+- Next integration gate: authorized physical Windows PySide6/host capability validation, owner-reviewed datasets for model fitness; further independent repository-safe tasks require separately scoped acceptance/evidence.
