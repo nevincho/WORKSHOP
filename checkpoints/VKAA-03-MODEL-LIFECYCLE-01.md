@@ -1,0 +1,17 @@
+# Checkpoint — VKAA-03-MODEL-LIFECYCLE-01
+
+REPOSITORY: nevincho/VK_ADAPTIVE_ADMINISTRATOR
+BRANCH: main
+SOURCE_COMMIT: 92cd80912eff6db5784ceabd106509cb9db5a732
+PRE_CHANGE: 5073b2ee4eaa30a59672f80cc3dcaa7d9fa2f040
+REVIEW: review/VKAA-03-MODEL-LIFECYCLE-01.md
+ISOLATED_TESTS: 27/27 PASS
+ZIP: VK_Adaptive_Administrator_v0.1.0.zip
+ZIP_BYTES: 49542
+ZIP_SHA256: 0b7d1350f9ce991980ce69d91439dee7226ede986804a37a271a360de2956d40
+ZIP_MANIFEST: 29/29 file SHA256+sizes match, CRC PASS, source_commit exact.
+ROLLBACK: git revert 92cd80912eff6db5784ceabd106509cb9db5a732 after reviewing intervening commits. Preserve user SQLite v2 DB; do not attempt automatic destructive schema rollback. Restore pre-migration backup only on approved local user workflow.
+WINDOWS_RUNTIME/PHYSICAL_GUI: NOT VERIFIED.
+MODEL_OWNER_DATA_VALIDITY: NOT VERIFIED.
+EXTERNAL_INDEPENDENT_REVIEW: NOT PERFORMED.
+CAMPAIGN_STATUS: PARTIAL_SOURCE_PREVIEW_READY.
