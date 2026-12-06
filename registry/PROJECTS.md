@@ -37,5 +37,13 @@ This registry defines WORKSHOP coordination targets. Target repositories/runtime
 - Before any modification, Codex/agent MUST verify the actual Pi4 project root, repository state, runtime entrypoint/services, test command, checkpoint/rollback path and protected components through direct SSH/runtime evidence. Do not infer Pi4 implementation state from repository planning files alone.
 - Execution priority: AUTO -> CODEX/SSH.
 
+## VK ADAPTIVE ADMINISTRATOR (independent campaign)
+- Priority: beneath existing VK coordination; isolated new application, no modification to current VK.
+- Repository: `nevincho/VK_ADAPTIVE_ADMINISTRATOR`, PRIVATE, `main`.
+- Baseline: `e07338589a77f8699ed04cf251b387767f8ddbaa`; connector admin/push VERIFIED by metadata.
+- Active campaign: `control_room/VK_ADAPTIVE_ADMINISTRATOR_CAMPAIGN.md`.
+- Execution: repository-safe autonomous, CODEX FORBIDDEN by campaign; owner Windows runtime NOT VERIFIED.
+- Protected: existing VK Core/personality/approved memory and all user runtime roots; application source ONLY in independent repo.
+
 ## Authority rule
 WORKSHOP is authoritative for coordination state only. A target project repository/runtime is authoritative for architecture, implementation, validation, completed work and blockers.
