@@ -1,0 +1,207 @@
+# TANGRA SwarmComm V1.18 — Consolidated Campaign Brief
+
+## Status
+
+PLANNED — NOT STARTED.
+
+This document preserves the agreed campaign scope for later Control Room execution. It does not claim implementation or validation.
+
+## Objective
+
+Produce one consolidated SwarmComm V1.18 source archive from the supplied current V1.17 baseline. V1.18 remains one universal Node firmware. Hardware behavior is selected in settings before flashing; do not create separate glider, quad, brushed, brushless, GPS, or swarm firmware branches/variants.
+
+The campaign should be executed as one coherent Workshop production effort with internal decomposition/review handled by WORKSHOP, and one final reviewed V1.18 deliverable returned for bench validation.
+
+## Authoritative baseline
+
+Before implementation, inspect the exact V1.17 archive supplied for the campaign. The archive, current target repository/runtime evidence, and WORKSHOP policies override this planning note if they conflict.
+
+Do not infer missing implementation details from this document.
+
+## Protected behavior
+
+Preserve validated V1.17 behavior and compatibility unless repository/source evidence proves a change is required:
+
+- existing ESP-NOW Node/Master transport;
+- existing Node identity/addressing;
+- command/ACK/telemetry semantics;
+- failsafe behavior;
+- existing servo support;
+- existing single brushless ESC/motor capability;
+- existing IMU and barometer capability;
+- existing settings/configuration mechanism.
+
+Master firmware is protected: NO CHANGE by default. If V1.18 cannot satisfy the objective without a Master protocol/firmware change, STOP and report the exact evidence/blocker instead of changing Master autonomously.
+
+## Universal compile-time hardware configuration
+
+One V1.18 source tree must support hardware profiles selected in settings before flashing.
+
+Capabilities to support/configure include, subject to source inspection:
+
+- servos enabled/disabled and supported count;
+- IMU enabled/disabled;
+- barometer enabled/disabled;
+- GPS enabled/disabled;
+- camera capability optional/disabled unless explicitly configured;
+- motor type;
+- motor count;
+- swarm peer/group capability enabled/disabled.
+
+Do not create separate firmware projects for different airframes.
+
+## Motor subsystem
+
+Preserve the existing single brushless ESC path.
+
+Generalize motor output behind a common motor abstraction:
+
+1. BRUSHLESS_ESC
+   - configurable 1–4 ESC/motor outputs;
+2. BRUSHED
+   - configurable 1–4 PWM motor-driver outputs.
+
+The Quad-X mixer must operate above the motor-output abstraction and must not depend on brushed vs brushless technology.
+
+Disabled/unconfigured motor outputs must remain inactive and safe.
+
+Brushed motors are driven through an external suitable motor-driver/MOSFET power stage; ESP32 GPIO must not be treated as a motor power source.
+
+### Quad capability
+
+Add configurable Quad-X mixing for four-motor configurations. Preserve compatibility with single-motor/glider configurations.
+
+Exact yaw/control-field mapping must be derived from the inspected V1.17 command contract; do not assume an existing field means yaw without evidence.
+
+## GPS
+
+V1.17 is expected to contain an optional GPS setting/capability, but implementation completeness must be inspected.
+
+Reuse existing GPS implementation if present. Complete only verified missing functionality; do not duplicate it.
+
+Physical GPS integration/bench validation is NOT VERIFIED and is not a prerequisite for producing V1.18. It remains a later hardware gate.
+
+## Node-to-Node swarm peer layer
+
+Add direct Node peer/group communication using the existing ESP-NOW architecture where technically compatible.
+
+The goal is bounded distributed swarm state, not replacement of TANGRA/Pi5 mission intelligence.
+
+Each Node should be able to participate in group membership/state exchange, including:
+
+- peer discovery/known-member tracking;
+- heartbeat/state beacon;
+- last-seen/age tracking;
+- lost-node detection;
+- rejoin detection;
+- local peer table;
+- health/status exchange;
+- bounded safe group behavior when appropriate.
+
+Define a compact versioned NODE_STATE_BEACON or equivalent contract based on available state. Candidate fields include:
+
+- swarm_id;
+- node_id;
+- timestamp/sequence;
+- estimated position when available;
+- velocity when available;
+- heading/attitude information when available;
+- altitude/barometric state when available;
+- health;
+- uncertainty/validity flags.
+
+Do not fabricate unavailable position/state measurements. State validity and uncertainty must distinguish measured, estimated, stale, and unavailable data.
+
+### Authority boundary
+
+ESP32 Nodes may perform bounded peer/group functions such as membership, heartbeat, peer-state exchange, loss/rejoin detection, local safety, and explicitly authorized formation-support behavior.
+
+They must not independently invent missions, targets, or replace Pi5/TANGRA high-level target/mission intelligence.
+
+## Relationship to Pi5 work
+
+Pi5 VirtualNodeStateEstimator, release-state initialization, sensor correction, SwarmControlEpoch, and per-Node guidance/controller are a separate later integration/software package.
+
+SwarmComm V1.18 should expose clean telemetry/state interfaces that can support that future Pi5 layer without requiring the Node firmware to duplicate Pi5 intelligence.
+
+Codex is reserved for later Raspberry Pi integration. Do not spend Codex on this V1.18 firmware campaign unless separately authorized.
+
+## Initial bench acceptance target
+
+The first physical acceptance run may use three bare ESP32-C3 Node boards plus the existing Master path.
+
+No motors, ESCs, servos, GPS, IMU, or barometer are required for this first board-only swarm test unless the inspected implementation requires a specific sensor to boot, which should be treated as a defect/constraint to report.
+
+Board-only test should verify, where supported by the implemented contract:
+
+- all three Nodes boot with distinct identity;
+- existing Master communication remains functional;
+- individually addressed commands still work;
+- ACK/telemetry regression check;
+- Node-to-Node peer discovery/group membership;
+- heartbeat/state-beacon exchange;
+- peer-table freshness;
+- deliberate disappearance of one Node is detected;
+- returning Node is detected/rejoined;
+- no duplicate IDs or obvious command reordering/regression;
+- disabled hardware capabilities do not cause unsafe outputs or prevent board-only operation.
+
+Physical timing/atomic simultaneous actuation is not claimed by this test.
+
+## Existing hardware evidence / later gates
+
+User-reported prior bench evidence:
+- single ESC + brushless motor tested individually;
+- servos tested individually;
+- IMU/gyro tested individually;
+- barometer tested individually.
+
+These prior tests do not by themselves validate the combined V1.18 configuration.
+
+Later hardware gates:
+- combined sensor/servo/ESC V1.18 bench;
+- GPS wiring + acquisition + telemetry/state integration;
+- four-output brushless ESC/Quad-X bench when four ESCs are available;
+- brushed motor-driver bench when suitable external driver hardware is available.
+
+Do not mark these hardware modes physically verified from software tests alone.
+
+## Required Workshop process
+
+Control Room should receive this as one campaign objective. WORKSHOP may internally decompose implementation, tests, evidence, Worker/Reviewer activity, and checkpoints according to repository policy.
+
+Before changing code:
+1. inspect exact supplied V1.17;
+2. verify each requested capability is still required and not already implemented;
+3. map affected files/interfaces;
+4. identify GPIO/PWM/resource conflicts;
+5. identify compatibility risks;
+6. checkpoint the baseline.
+
+Prefer the smallest compatible extension over redesign/refactor.
+
+## Final deliverable
+
+Return one reviewed V1.18 package/archive suitable for user bench flashing, plus:
+
+- change summary;
+- exact settings/profile instructions;
+- protocol changes, if any;
+- files changed;
+- tests executed and results;
+- independent review result;
+- compatibility statement;
+- hardware validation matrix separating SOFTWARE VERIFIED / BOARD-ONLY VERIFIED / HARDWARE VERIFIED / NOT VERIFIED;
+- known blockers/limitations;
+- rollback path to supplied V1.17.
+
+Do not claim V1.18 COMPLETE until WORKSHOP review/checkpoint requirements are satisfied.
+
+## Explicit non-goals
+
+- no separate firmware branches by airframe;
+- no redesign of validated Master transport;
+- no Pi5 production integration in this campaign;
+- no autonomous mission/target intelligence on ESP32 Nodes;
+- no claim that GPS, four-ESC Quad-X, or brushed-motor hardware is physically validated until corresponding hardware tests exist;
+- no broad TANGRA master-settings refactor.
