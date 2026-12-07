@@ -205,3 +205,29 @@ Do not claim V1.18 COMPLETE until WORKSHOP review/checkpoint requirements are sa
 - no autonomous mission/target intelligence on ESP32 Nodes;
 - no claim that GPS, four-ESC Quad-X, or brushed-motor hardware is physically validated until corresponding hardware tests exist;
 - no broad TANGRA master-settings refactor.
+
+
+## Architectural candidate — hierarchical swarm leader topology
+
+Workshop must evaluate this candidate against the current direct-per-Node topology before implementation. It is NOT pre-approved as the final architecture.
+
+Original TANGRA swarm concept:
+- Pi5/TANGRA -> existing Master -> one active SWARM LEADER.
+- The Leader receives the swarm-level command/epoch and coordinates the remaining Nodes as FOLLOWERS.
+- Followers receive their local/relative formation commands from the Leader.
+- Prefer one universal SwarmComm V1.18 firmware with a settings-selected role (LEADER/FOLLOWER, and optionally later AUTO) rather than separate firmware branches.
+- Preserve the ability of every Node to communicate with the Master where technically feasible, so Leader loss does not permanently remove the surviving Nodes from the TANGRA command path.
+- Evaluate heartbeat, peer table, leader-loss detection, bounded leader election/re-election, follower rejoin, and safe behavior during command-path interruption.
+- Evaluate whether one swarm epoch delivered to the Leader and locally distributed to followers can reduce inter-node command skew compared with three sequential Pi/Master deliveries. Do not claim atomic/simultaneous application unless measured/protocol-supported.
+- Mission, target selection, interception intelligence, and high-level authority remain on Pi5/TANGRA. ESP32 Leader coordination must remain bounded swarm execution/coordination, not autonomous mission intelligence.
+- Assess compatibility with VirtualNodeStateEstimator, VML state/uncertainty concepts, external Swarm-Autobots references, range/RSSI/FTM observations, and later formation/interception control.
+- Compare this topology explicitly against direct Pi/Master -> N1/N2/N3 addressing for latency, synchronization, failure modes, complexity, recovery, telemetry/ACK semantics, and preservation of existing validated V1.17 behavior.
+- Prefer the smallest architecture that satisfies the measured requirements.
+
+### Additional evidence expected before final selection
+
+The user may provide older minimal Leader/Node firmware representing the original concept. Workshop must inspect those archives as historical implementation evidence and extract reusable protocol/role ideas where compatible; do not assume they are production-ready or authoritative over current V1.17.
+
+### Synthesis requirement
+
+Before implementing the swarm-control architecture, Workshop must synthesize the supplied V1.17 source, VML archive, any historical Leader/Node archives, and the external reference sources under references/external/. The goal is not to combine everything. Select only the smallest compatible mechanisms that fit TANGRA's existing workflow, interfaces, safety boundaries, and validation strategy. Avoid duplicate subsystems and unnecessary rewrites.
