@@ -2,9 +2,24 @@
 
 ## Status
 
-PLANNED — NOT STARTED.
+PHASE 2A NODE BASELINE — PHYSICALLY VALIDATED AND PROMOTED (2026-12-08).
 
-This document preserves the agreed campaign scope for later Control Room execution. It does not claim implementation or validation.
+Phase 2A is closed for the ESP32-C3 Node peer-state/control-plane scope. This does NOT mark the complete V1.18 campaign finished; Pi5 coordination integration and later hardware gates remain open.
+
+Promoted Arduino-ready artifact:
+- SwarmCommV1.18_Phase2A_ARDUINO_READY.zip
+- SHA-256: e8a05a05d5e5656a9fd200fe3ef264c3969897dd9fbd4b20dbb6190f124fac2f
+
+Physical Phase 2A evidence:
+- three ESP32-C3 Nodes operated simultaneously with distinct identities;
+- Node-to-Node peer-state discovery and two-peer visibility observed;
+- FRESH -> STALE -> LOST -> REJOIN transitions observed;
+- reboot detection/rejoin observed;
+- no identity conflict observed in the test;
+- Pi5 -> Master -> individually addressed N1/N2/N3 neutral commands confirmed by ACK while peer-state traffic was active;
+- observed ACK latencies were 1065 ms, 1362 ms, and 1184 ms for three samples only; no broader latency/performance claim is made.
+
+Phase 2A Node firmware is now a protected baseline. Do not modify it without a verified integration defect or separately approved later hardware phase.
 
 ## Objective
 
@@ -231,3 +246,22 @@ The user may provide older minimal Leader/Node firmware representing the origina
 ### Synthesis requirement
 
 Before implementing the swarm-control architecture, Workshop must synthesize the supplied V1.17 source, VML archive, any historical Leader/Node archives, and the external reference sources under references/external/. The goal is not to combine everything. Select only the smallest compatible mechanisms that fit TANGRA's existing workflow, interfaces, safety boundaries, and validation strategy. Avoid duplicate subsystems and unnecessary rewrites.
+
+
+## Phase 2B integration direction
+
+Next work moves to Pi5/TANGRA mission/guidance/swarm coordination. Preserve the promoted Phase 2A Node baseline.
+
+Required authority model for the future coordination path:
+- DISABLED/SAFE: planning/observation may continue, but no Node execution command is released;
+- MANUAL_APPROVAL: TANGRA produces the complete plan, but execution remains pending until operator approval;
+- AUTO: the same planning path may release execution without per-plan operator approval when its configured safety/mission conditions are satisfied.
+
+Use one planning pipeline with an authority gate; do not implement separate MANUAL and AUTO planning algorithms.
+
+Target architecture:
+Target state -> existing mission/guidance -> swarm coordinator -> authority gate -> existing Master/control plane -> individual Nodes.
+
+Before implementation, inspect and reuse the existing Pi5 mission/guidance infrastructure. Do not duplicate existing passive guidance/command contracts. Exact production integration state remains NOT VERIFIED until active Pi5 source/runtime inspection is completed.
+
+The existing physical chain enable/disable switch must be integrated during the appropriate Pi5/TANGRA integration phase, after its exact current implementation is verified.
