@@ -1,19 +1,41 @@
 # TANGRA-SWARMCOMM-V1-19-01 — Independent Review Gate
 
-STATUS: NOT_PERFORMED
-VERDICT: NOT VERIFIED
+STATUS: BLOCKED
+VERDICT: NOT VERIFIED — CANDIDATE PROVENANCE UNRECOVERABLE
 
-Engineering candidate and evidence exist, but an independent Reviewer has not yet established PASS against the actual candidate diff/test evidence.
+DATE: 2026-12-08
 
-Required review:
-- verify V1.18 baseline identity;
-- inspect exact V1.19 Master/Node wire layouts and versioning;
-- verify settings v3->v4 migration;
-- verify command correlation/age and measurement validity semantics;
-- verify GLIDER/QUAD profile behavior;
-- verify optional GPS/range absent-safe behavior;
-- verify peer-state/servo/motor/safety regressions;
-- verify no Pi5 mission/estimator/formation logic entered ESP32;
-- verify repository hygiene and rollback.
+## Reviewer prerequisite audit
 
-No COMPLETE or validated checkpoint claim is authorized before this review.
+The Reviewer attempted to recover the exact V1.19 engineering candidate before reviewing or promoting it.
+
+Verified available baseline:
+- SwarmCommV1.18_COMPLETE_SOFTWARE_CANDIDATE.zip
+- SHA-256: ac21cdc812b694283849a2097601e87f6b9e457c1a82bc96f0b4191580100761
+- Repository checkpoint: planning/TANGRA_SWARMCOMM_V1_18_PROGRESS_2026-12-08.md
+
+Engineering narrative exists:
+- evidence/TANGRA-SWARMCOMM-V1-19-01/ENGINEERING.md
+- tasks/TANGRA-SWARMCOMM-V1-19-01.md
+
+However, exhaustive recovery across the active execution filesystem, current conversation/Project file surface, personal Library search, and WORKSHOP/GitHub found no exact V1.19 source tree/archive, deterministic test payload/results, immutable candidate SHA-256, or Git commit/blob containing the candidate implementation.
+
+## Provenance conclusion
+
+The engineering report describes implementation and validation, but the exact implementation artifact that allegedly produced those results is unavailable. There is therefore no byte-for-byte identity that can establish that any reconstructed source would be the engineering-stage candidate.
+
+Reconstructing V1.19 from the narrative evidence would create a new implementation and is explicitly prohibited by the recovery task.
+
+## Review consequence
+
+Independent source/diff/regression review cannot proceed.
+
+REVIEW_VERDICT: NOT VERIFIED
+PROMOTION_STATUS: NOT PROMOTED
+V1.19_ARTIFACT: NOT RECOVERED
+V1.19_SHA256: NOT AVAILABLE
+V1.18_ROLLBACK: VERIFIED by recorded archive identity
+
+This is a provenance/evidence failure, not evidence of a firmware defect.
+
+No firmware/source/architecture changes were made during this Reviewer attempt.
